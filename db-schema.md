@@ -1,7 +1,7 @@
 The database consists of a number of tables in a relational-type format, however this relational mapping must be verified and maintained by us. Each pathogen will get a separate set of tables - i.e. this page defines the schema for a single pathogen. 
 
 
-Each table is essentially a JSON. Sacra output should be essentially this these tables concatenated into a single JSON.
+Each table is essentially a JSON. Sacra output should be essentially the pathogens & sequences tables concatenated into a single JSON. Not entirely clear how we populate the Geo / Reference / Authors tables, although clearly sacra is involved. The separation of tables is broadly to (a) avoid duplication and (b) the fields in pathogen / sequences should all be provided on initial data upload.
 
 
 All values are strings unless specified otherwise. Missing data should always be `none` (??)
@@ -26,10 +26,10 @@ Please edit this page as necessary.
 * `isolate_ids` -> array (what are these? should they be here or just in sequences?)
 * `lineage`
 * `num_segments` (numeric) (and/or array of segment names?)
-* `region`
-* `country`
-* `division`
-* another smaller geographical designation?
+* `region` (perhaps not in this table)
+* `country` (admin0)
+* `division` (admin1)
+* `admin2` - city / area smaller than admin1
 * `public` (bool)
 * `owner` -> single value. Appears in `owners` table.
 
