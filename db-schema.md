@@ -30,8 +30,9 @@ Please edit this page as necessary.
 * `country` (admin0)
 * `division` (admin1)
 * `admin2` - city / area smaller than admin1
+* `lat/long`: ? I expect isolates to come with a GPS tag soon
 * `public` (bool)
-* `owner` -> single value. Appears in `owners` table.
+* `owner` -> single value. Appears in `owners` table. SHOULD THIS BE HERE OR PART OF THE SEQUENCE?
 
 ## Sequences table
 * `accession`
