@@ -5,8 +5,8 @@ This wiki serves as the roadmap for flora, the database, and the desired user in
 
 ## Aims:
 Top create a piece of software that can run both locally and on a server with two main aims.
-Aim 1: take genomic data / metadata, transform it into a consistent schema (via sacra), verify the salient changes that this data would cause in the database with the user, and modify the database.
-Aim 2: View and download data from the database. 
+1. take genomic data / metadata, transform it into a consistent schema (via sacra), verify the salient changes that this data would cause in the database with the user, and modify the database.
+2. View and download data from the database. 
 
 
 Flora can be seen as a middle layer between raw data and the database.
@@ -25,32 +25,21 @@ Backups should happen daily.
 
 ## Steps:
 
-1 Sacra (not described here) and database schema (add link)
-
-1 **DONE** Choice of database - see https://github.com/nextstrain/fauna/wiki/DB-feature-spec
+1. Sacra (not described here) and database schema (add link)
+1. **DONE** Choice of database - see https://github.com/nextstrain/fauna/wiki/DB-feature-spec
     For the foreseeable future, we are sticking with RethinkDB
-
-1 Basic database functionality, e.g. Table creation, JSON -> DB -> JSON
-
-1 JSON & DB diff tooling
+1. Basic database functionality, e.g. Table creation, JSON -> DB -> JSON
+1. JSON & DB diff tooling
     this is essential to check that the operation is desired and to know what will be changed. This also allows one to understand how the database changes over time, assuming that JSON backups of the database have occurred. 
-
-1 Relational-enforcement scripts // DB verification scripts
-
-1 Backup scripts
-
-1 Design flora API
-
-1 Ability to run / access API from a server
-
-1 Web-GUI access to the API
-
-1 Web-GUI views into the data (This is a lot of work)
+1. Relational-enforcement scripts // DB verification scripts
+1. Backup scripts
+1. Design flora API
+1. Ability to run / access API from a server
+1. Web-GUI access to the API
+1. Web-GUI views into the data (This is a lot of work)
     this could also include stats, maps, etc
-
-1 Web-GUI modification of the database (HARD)
-
-1 Authentication & Permissions (see below)
+1. Web-GUI modification of the database (HARD)
+1. Authentication & Permissions (see below)
 
 
 ## Authentication / Permissions / Owners
