@@ -24,10 +24,10 @@ https://github.com/nextstrain/flora/wiki/db-schema
 
 ## Steps:
 
-1. Sacra (not described here) and database schema (https://github.com/nextstrain/flora/wiki/db-schema)
+1. **IN PROGRESS** Sacra (not described here) and database schema (https://github.com/nextstrain/flora/wiki/db-schema)
 1. **DONE** Choice of database - see https://github.com/nextstrain/fauna/wiki/DB-feature-spec
     For the foreseeable future, we are sticking with RethinkDB
-1. Basic database functionality, e.g. Table creation, JSON -> DB -> JSON
+1. **IN PROGRESS** Basic database functionality, e.g. Table creation, JSON -> DB -> JSON
 1. JSON & DB diff tooling
     this is essential to check that the operation is desired and to know what will be changed. This also allows one to understand how the database changes over time, assuming that JSON backups of the database have occurred. 
 1. Relational-enforcement scripts // DB verification scripts
