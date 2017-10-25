@@ -20,12 +20,11 @@ This makes modifying the database in-place (e.g. via a GUI) extremely difficult,
 Backups should happen daily.
 
 ## Database structure
-(add link)
-
+https://github.com/nextstrain/flora/wiki/db-schema
 
 ## Steps:
 
-1. Sacra (not described here) and database schema (add link)
+1. Sacra (not described here) and database schema (https://github.com/nextstrain/flora/wiki/db-schema)
 1. **DONE** Choice of database - see https://github.com/nextstrain/fauna/wiki/DB-feature-spec
     For the foreseeable future, we are sticking with RethinkDB
 1. Basic database functionality, e.g. Table creation, JSON -> DB -> JSON
