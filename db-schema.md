@@ -1,24 +1,41 @@
-The database consists of a number of tables in a relational-type format, however this relational mapping must be verified and maintained by us. Each pathogen will get a separate set of tables - i.e. this page defines the schema for a single pathogen. 
+The database consists of a number of tables in a relational-type format, however this relational mapping must be verified and maintained by us. Each pathogen will get a separate set of tables - i.e. this page defines the schema for a single pathogen. This design was chosen to avoid duplication of data.
 
+### Geographical data
+Geo data, which is identical across all pathogens, is best represented as a collection of JSONs living either in the augur repo or a separate repo (the latter could be used by sacra for error checking). This data will be lat/longs or shapes. Each strain (see below) will have country, division & subdivision fields which form lookups in the geo JSON(s) by joining the fields (e.g. `USA-WA-Vancouver` or `Canada-British_Columbia-Vancouver`). I'm not sure where `region` lives in this setup. http://www.gadm.org/ provides admin levels and GPS / polygons to use.
 
-Each table is essentially a JSON. Sacra output should be essentially the pathogens & sequences tables concatenated into a single JSON. Not entirely clear how we populate the Geo / Reference / Authors tables, although clearly sacra is involved. The separation of tables is broadly to (a) avoid duplication and (b) the fields in pathogen / sequences should all be provided on initial data upload.
+### Sacra representation of tables === flora upload JSON === flora download JSON
+In our schema, each table is representable as a JSON, with tables an array of dictionaries (each dictionary representing a row).
+```
+{
+   table_name: [
+       {row 1}
+       {row 2}
+       ...
+   ],
+   table_name: [...]
+}
+```
 
-
+### missing data
 All values are strings unless specified otherwise. Missing data should always be `none` (??)
-
-
-A note on geographical definitions: This is always difficult. http://www.gadm.org/ provides admin levels and polygons to use. What are the other options?
-
 
 Please edit this page as necessary.
 
-## Info table
+### owners / permissions
+Data should be associated with an `owner` field, which exists as a key in an `owners` table. This allows members of that group (i.e. oAuth logins) to manipulate data which they own (even publicly available data should have an owner). The owners table will map `owner` to an array of oAuth logins. There seem to be two main questions:
+1. Where should the owners table live - i.e part of each pathogen DB or in a separate DB?
+1. Should the `owner` field be associated with a strain or a sequence? If the latter, what happens when multiple sequences of the same strain have different owners?
+
+
+# Tables.
+
+## `dbinfo` table
 * `hash` - the current state of the DB. Changes every time the DB changes.
 * `name` - the name of the pathogen / DB
 
-## Pathogen table (formally "virus")
+## `strains` table (formally "virus")
 
-* `strain`
+* `strain` (primary key)
 * `accessions` -> array of values, each appearing as a key in the Sequences table
 * `host`
 * `host_age` (numeric)
@@ -32,7 +49,6 @@ Please edit this page as necessary.
 * `admin2` - city / area smaller than admin1
 * `lat/long`: ? I expect isolates to come with a GPS tag soon
 * `public` (bool)
-* `owner` -> single value. Appears in `owners` table. SHOULD THIS BE HERE OR PART OF THE SEQUENCE?
 
 ## Sequences table
 * `accession`
@@ -45,7 +61,7 @@ Please edit this page as necessary.
 * `URL`
 
 ## References table
-
+_to do_
 
 ## Publication table
 * pubmed_id
@@ -60,15 +76,6 @@ Please edit this page as necessary.
 Q: should there also be a link from virus / sequence to here?
 
 Q: What should be the key here?
-
-
-## Owners table
-* `owner` -> array of github oAuth logins
-
-
-## Geo table
-* `value` -> polygon (shape file) or GPS co-ords
-Note that the value must be more complex than in the pathogens table. E.g. for region it can be "Africa", and maybe country as well. (Perhaps region doesn't really exist, but countries get a region value here...). For division however, there will be collisions, so something like "USA//Vancouver" is needed (maybe even this isn't enough - maybe it needs to be "USA//WA//Vancouver", i.e. "Country//Division//Place"). 
 
 
 ## Dropped_sequences table
