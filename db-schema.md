@@ -33,7 +33,7 @@ Data should be associated with an `owner` field, which exists as a key in an `ow
 * `hash` - the current state of the DB. Changes every time the DB changes.
 * `name` - the name of the pathogen / DB
 
-## `strains` table (formally "virus")
+## `samples` table (formally "virus")
 
 * `strain` (primary key)
 * `accessions` -> array of values, each appearing as a key in the Sequences table
