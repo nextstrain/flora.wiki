@@ -1,7 +1,7 @@
 The database consists of a number of tables in a relational-type format, however this relational mapping must be verified and maintained by us. Each pathogen will get a separate set of tables - i.e. this page defines the schema for a single pathogen. This design was chosen to avoid duplication of data.
 
 ### Geographical data
-Geo data, which is identical across all pathogens, is best represented as a collection of JSONs living either in the augur repo or a separate repo (the latter could be used by sacra for error checking). This data will be lat/longs or shapes. Each strain (see below) will have country, division & subdivision fields which form lookups in the geo JSON(s) by joining the fields (e.g. `USA-WA-Vancouver` or `Canada-British_Columbia-Vancouver`). I'm not sure where `region` lives in this setup. http://www.gadm.org/ provides admin levels and GPS / polygons to use.
+https://github.com/nextstrain/flora/wiki/geo
 
 ### Sacra representation of tables === flora upload JSON === flora download JSON
 In our schema, each table is representable as a JSON, with tables an array of dictionaries (each dictionary representing a row).
