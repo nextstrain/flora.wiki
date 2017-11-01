@@ -33,7 +33,7 @@ Data should be associated with an `owner` field, which exists as a key in an `ow
 * `hash` - the current state of the DB. Changes every time the DB changes.
 * `name` - the name of the pathogen / DB
 
-## `samples` table (formally "virus")
+## `???` table (formally "virus")
 
 * `strain` (primary key)
 * `accessions` -> array of values, each appearing as a key in the Sequences table
@@ -60,23 +60,12 @@ Data should be associated with an `owner` field, which exists as a key in an `ow
 * `initial_upload_date` - date of initial upload to gisaid/vipr/github/etc. I.e the first time this sequence was available for analysis. 
 * `URL`
 
-## References table
-_to do_
+## `references` table
+This (proposed) table would store the data currently in genbank / augur config files.
+Since the current situation is acceptable, this can be left as is for the foreseeable future. 
 
-## Publication table
-* pubmed_id
-* URL
-* authors
-* Journal
-* title
-* date
-* strains // accessions
-
-
-Q: should there also be a link from virus / sequence to here?
-
-Q: What should be the key here?
-
+## Publication / Accreditation table
+https://github.com/nextstrain/flora/wiki/geo/accreditation
 
 ## Dropped_sequences table
 Replaces the ad-hoc specification currently in augur
