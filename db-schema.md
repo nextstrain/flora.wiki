@@ -33,9 +33,10 @@ Data should be associated with an `owner` field, which exists as a key in an `ow
 * `hash` - the current state of the DB. Changes every time the DB changes.
 * `name` - the name of the pathogen / DB
 
-## `???` table (formally "virus")
+## `samples` table (formally "virus")
 
-* `strain` (primary key)
+* `sample` (primary key)
+* `strain` often identical to `sample`. This schema allows multiple samples from the same strain. Note that currently this table is collapsed for augur / auspice such that there are only unique `strain`s, and that `sample` is not currently used in those codebases. 
 * `accessions` -> array of values, each appearing as a key in the Sequences table
 * `host`
 * `host_age` (numeric)
